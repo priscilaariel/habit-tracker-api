@@ -1,0 +1,2 @@
+class HabitNotFoundError(Exception):
+    pass

@@ -1,0 +1,40 @@
+flowchart TD
+    Client(["Cliente HTTP"])
+
+    subgraph API ["Camada API — FastAPI"]
+        R_habits["/habits\nHabitsRouter"]
+        R_completions["/habits/{id}/completions\nCompletionsRouter"]
+        R_suggestions["/habits/suggestions\nSuggestionsRouter"]
+        R_health["/health\nHealthRouter"]
+    end
+
+    subgraph Service ["Camada Service"]
+        HS["HabitService"]
+        CS["CompletionService"]
+        PA["PriorityAdvisor"]
+    end
+
+    subgraph Repository ["Camada Repository"]
+        HR["HabitRepository"]
+        CR["CompletionRepository"]
+    end
+
+    DB[("SQLite\nhabits.db")]
+    Claude(["Anthropic\nClaude API"])
+
+    Client --> R_habits
+    Client --> R_completions
+    Client --> R_suggestions
+    Client --> R_health
+
+    R_habits --> HS
+    R_completions --> CS
+    R_suggestions --> PA
+
+    HS --> HR
+    CS --> CR
+    PA --> CR
+
+    HR --> DB
+    CR --> DB
+    PA --> Claude
